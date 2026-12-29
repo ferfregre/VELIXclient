@@ -23,7 +23,7 @@ public class ClickGuiScreen extends Screen {
     static {
         for (String t : TABS) {
             List<Module> list = new ArrayList<>();
-            for (int i = 1; i <= 8; i++) list.add(new Module("Тестовый модуль " + i));
+            for (int i = 1; i <= 8; i++) list.add(new Module(t.equals("Combat") && i == 1 ? "KillAura" : "Тестовый модуль " + i));
             list.get(0).open = true;
             MODULES.add(list);
         }
@@ -119,7 +119,7 @@ public class ClickGuiScreen extends Screen {
     private void card(Module m, float x, float y, float h, float dt) {
         d.rect(x, y, CW, h, 9, Draw.CARD);
         d.text(m.name, x + 12, y + 16, 10, Draw.TEXT, true);
-        d.text("Пустышка без функции", x + 12, y + 30, 8, Draw.MUTED, false);
+        d.text(m.name.equals("KillAura") ? "Автоматическая атака цели" : "Пустышка без функции", x + 12, y + 30, 8, Draw.MUTED, false);
         if (m.enabledAnim > 0) d.glow(x + CW - 56, y + 15, 26, 14, 7, 6, Draw.mix(0x003D7BFF, 0x603D7BFF, m.enabledAnim));
         d.rect(x + CW - 56, y + 15, 26, 14, 7, Draw.mix(0xFF2A2F3D, Draw.ACCENT, m.enabledAnim));
         d.rect(x + CW - 54 + 12 * m.enabledAnim, y + 17, 10, 10, 5, -1);
@@ -183,7 +183,10 @@ public class ClickGuiScreen extends Screen {
             if (!d.hover(mx, my, x, y, CW, h)) continue;
             if (my < y + 44) {
                 if (right || mx > x + CW - 26) m.open = !m.open;
-                else if (left) m.enabled = !m.enabled;
+                else if (left) {
+                    m.enabled = !m.enabled;
+                    if (m.name.equals("KillAura")) dev.velix.module.combat.KillAura.setEnabled(m.enabled);
+                }
             } else if (left && m.open) {
                 for (int s = 0; s < 2; s++) {
                     if (d.hover(mx, my, x + 6, y + 60 + s * 38, CW - 12, 16)) {
