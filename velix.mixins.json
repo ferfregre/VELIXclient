@@ -1,0 +1,1 @@
+{"required":true,"package":"dev.velix.mixin","compatibilityLevel":"JAVA_25","client":["MinecraftAccessor"],"injectors":{"defaultRequire":1}}
