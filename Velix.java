@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.gui.screens.TitleScreen;
 
 public class Velix implements ClientModInitializer {
     public static KeyMapping openGui;
@@ -25,7 +24,6 @@ public class Velix implements ClientModInitializer {
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.velix.clickgui",
                 InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-            if (mc.gui.screen() instanceof TitleScreen) mc.gui.setScreen(new VelixTitleScreen());
             while (openGui.consumeClick()) {
                 if (mc.gui.screen() == null) mc.gui.setScreen(new ClickGuiScreen());
             }
