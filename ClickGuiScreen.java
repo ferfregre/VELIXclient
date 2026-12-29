@@ -85,7 +85,7 @@ public class ClickGuiScreen extends Screen {
         for (int i = 0; i < TABS.length; i++) {
             float y = 88 + i * 34;
             int c = i == tab ? Draw.TEXT : d.hover(mx, my, 10, y, SIDE - 20, 28) ? 0xFFC3CAE0 : Draw.MUTED;
-            d.image(ICONS[i], 32, 32, 22, y + 8, 12, 12, i == tab ? Draw.ACCENT2 : c);
+            d.image(ICONS[i], 32, y + 8, 12, 12, i == tab ? Draw.ACCENT2 : c);
             d.text(TABS[i], 42, y + 14, 10, c, i == tab);
         }
         d.text("Right Shift — закрыть", 16, H - 18, 8, Draw.MUTED, false);
