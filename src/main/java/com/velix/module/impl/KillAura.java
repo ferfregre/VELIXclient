@@ -229,14 +229,14 @@ public class KillAura extends Module {
 
     private Vec3d aimPointOf(LivingEntity t) {
         return switch (aimPoint.value) {
-            case "Body" -> t.getPos().add(0, t.getHeight()*0.5, 0);
-            case "Legs" -> t.getPos().add(0, t.getHeight()*0.2, 0);
+            case "Body" -> new Vec3d(t.getX(), t.getY() + t.getHeight()*0.5, t.getZ());
+            case "Legs" -> new Vec3d(t.getX(), t.getY() + t.getHeight()*0.2, t.getZ());
             default -> t.getEyePos();
         };
     }
 
     private boolean wallClear(ClientPlayerEntity player, LivingEntity t) {
-        var hit = player.world.raycast(new RaycastContext(
+        var hit = player.getWorld().raycast(new RaycastContext(
                 player.getEyePos(), t.getEyePos(),
                 RaycastContext.ShapeType.COLLIDER,
                 RaycastContext.FluidHandling.NONE, player));
@@ -244,7 +244,7 @@ public class KillAura extends Module {
     }
 
     private float fovOf(ClientPlayerEntity p, LivingEntity le) {
-        Vec3d dir = le.getPos().subtract(p.getEyePos()).normalize();
+        Vec3d dir = new Vec3d(le.getX(), le.getY(), le.getZ()).subtract(p.getEyePos()).normalize();
         Vec3d look = Vec3d.fromPolar(p.getPitch(), p.getYaw());
         return (float) Math.toDegrees(Math.acos(dir.dotProduct(look)));
     }
