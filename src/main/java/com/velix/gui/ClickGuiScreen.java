@@ -30,7 +30,9 @@ public class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
+    public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+        double mx = click.x();
+        double my = click.y();
         int y = 20;
         for (Module m : ModuleManager.getModules()) {
             if (my >= y && my < y + 14 && mx >= 20 && mx < 200) {
