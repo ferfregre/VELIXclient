@@ -236,7 +236,7 @@ public class KillAura extends Module {
     }
 
     private boolean wallClear(ClientPlayerEntity player, LivingEntity t) {
-        var hit = mc.world.raycast(new RaycastContext(
+        var hit = MinecraftClient.getInstance().world.raycast(new RaycastContext(
                 player.getEyePos(), t.getEyePos(),
                 RaycastContext.ShapeType.COLLIDER,
                 RaycastContext.FluidHandling.NONE, player));
