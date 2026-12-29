@@ -30,7 +30,7 @@ public class VelixClient implements ClientModInitializer {
         // 3. Клавиша открытия GUI (Right Shift)
         openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.velix.gui", InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT, "category.velix"
+                GLFW.GLFW_KEY_RIGHT_SHIFT, KeyBinding.Category.create(net.minecraft.util.Identifier.of("velix", "main"))
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
