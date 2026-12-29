@@ -10,9 +10,9 @@
   },
   "mixins": ["velix.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=0.18.4",
     "fabric-api": "*",
-    "minecraft": "*",
-    "java": ">=25"
+    "minecraft": "1.21.11",
+    "java": ">=21"
   }
 }
