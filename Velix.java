@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.velix.render.Pipelines;
 import dev.velix.ui.ClickGuiScreen;
 import dev.velix.ui.Hud;
+import dev.velix.module.combat.KillAura;
 import dev.velix.ui.VelixTitleScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -19,6 +20,7 @@ public class Velix implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Pipelines.init();
+        KillAura.init();
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("velix", "hud"), Hud::render);
         openGui = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.velix.clickgui",
                 InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, KeyMapping.Category.MISC));
