@@ -6,6 +6,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.component.SwingAnimation;
 
 import java.util.Comparator;
 
@@ -74,7 +75,7 @@ public final class KillAura {
         if (now - lastAttack < attackDelayMs || player.getAttackStrengthScale(0.0F) < 1.0F) return;
 
         player.attack(target);
-        player.swing(InteractionHand.MAIN_HAND);
+        player.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
         lastAttack = now;
     }
 }
