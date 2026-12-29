@@ -1,0 +1,7 @@
+package com.velix.setting;
+
+public abstract class Setting<T> {
+    public final String name;
+    public T value;
+    public Setting(String name, T value) { this.name = name; this.value = value; }
+}

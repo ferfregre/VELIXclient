@@ -1,3 +1,0 @@
-{"schemaVersion":1,"id":"velix","version":"${version}","name":"VELIX Client","environment":"client","icon":"assets/velix/icon.png",
-"entrypoints":{"client":["dev.velix.Velix"]},"mixins":["velix.mixins.json"],
-"depends":{"fabricloader":">=0.20.1","minecraft":"~26.3","java":">=25","fabric-api":"*"}}
