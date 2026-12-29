@@ -5,8 +5,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.InteractionHand;
 
 import java.util.Comparator;
@@ -69,13 +67,8 @@ public final class KillAura {
                 .min(Comparator.comparingDouble(player::distanceTo))
                 .orElse(null);
 
-        if (target == null || player.distanceTo(target) > range) return;
-
-        // Only attack when the player's current view is already aimed at the target.
-        // Silent packet rotations will be added once verified for the 26.3 mappings.
-        Vec3 toTarget = target.getEyePosition().subtract(player.getEyePosition()).normalize();
-        double dot = player.getLookAngle().dot(toTarget);
-        if (dot < Math.cos(Math.toRadians(aimFovDegrees))) return;
+        if (target == null || player.distanceTo(target) > range) { SilentRotation.clear(); return; }
+        SilentRotation.update(player, target);
 
         long now = System.currentTimeMillis();
         if (now - lastAttack < attackDelayMs || player.getAttackStrengthScale(0.0F) < 1.0F) return;
