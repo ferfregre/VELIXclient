@@ -22,6 +22,7 @@ public final class KillAura {
     private static long lastAttack;
     private static long attackDelayMs = 500L;
     private static double range = 4.0;
+    private static double aimFovDegrees = 12.0;
 
     private KillAura() {}
 
@@ -38,6 +39,12 @@ public final class KillAura {
         return enabled;
     }
 
+    public static double getRange() { return range; }
+    public static void setRange(double value) { range = Math.clamp(value, 2.0, 6.0); }
+    public static long getAttackDelayMs() { return attackDelayMs; }
+    public static void setAttackDelayMs(long value) { attackDelayMs = Math.clamp(value, 100L, 1000L); }
+    public static double getAimFovDegrees() { return aimFovDegrees; }
+    public static void setAimFovDegrees(double value) { aimFovDegrees = Math.clamp(value, 2.0, 45.0); }
     public static LivingEntity getTarget() {
         return target;
     }
@@ -68,7 +75,7 @@ public final class KillAura {
         // Silent packet rotations will be added once verified for the 26.3 mappings.
         Vec3 toTarget = target.getEyePosition().subtract(player.getEyePosition()).normalize();
         double dot = player.getLookAngle().dot(toTarget);
-        if (dot < Math.cos(Math.toRadians(8.0))) return;
+        if (dot < Math.cos(Math.toRadians(aimFovDegrees))) return;
 
         long now = System.currentTimeMillis();
         if (now - lastAttack < attackDelayMs || player.getAttackStrengthScale(0.0F) < 1.0F) return;
