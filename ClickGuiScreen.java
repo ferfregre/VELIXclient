@@ -128,13 +128,14 @@ public class ClickGuiScreen extends Screen {
 
         // Contents are revealed as the card grows.
         float limit = y + h;
-        String[] names = {"Тестовый ползунок 1", "Тестовый ползунок 2"};
+        String[] names = m.name.equals("KillAura") ? new String[]{"Дистанция", "Задержка атаки"} : new String[]{"Тестовый ползунок 1", "Тестовый ползунок 2"};
         for (int i = 0; i < 2; i++) {
             float sy = y + 52 + i * 38;
+            if (m.name.equals("KillAura")) { double actual = i == 0 ? dev.velix.module.combat.KillAura.getRange() : dev.velix.module.combat.KillAura.getAttackDelayMs(); m.values[i] = (float) (i == 0 ? (actual - 2.0) / 4.0 : (actual - 100.0) / 900.0); }
             m.shown[i] = Draw.approach(m.shown[i], m.values[i], dt, 22);
             if (sy + 24 > limit) return;
             d.text(names[i], x + 12, sy, 9, Draw.TEXT, false);
-            String value = PERCENT[Math.round(m.values[i] * 100)];
+            String value = m.name.equals("KillAura") ? (i == 0 ? String.format(java.util.Locale.ROOT, "%.1f", 2.0 + m.values[i] * 4.0) + "m" : Math.round(100 + m.values[i] * 900) + "ms") : PERCENT[Math.round(m.values[i] * 100)];
             d.text(value, x + CW - 12 - d.width(value, 9, true), sy, 9, Draw.ACCENT2, true);
             float tw = CW - 24;
             d.rect(x + 12, sy + 15, tw, 4, 2, 0xFF2A2F3D);
@@ -205,6 +206,7 @@ public class ClickGuiScreen extends Screen {
 
     private void slide(float mx) {
         sliding.values[slider] = Math.clamp((mx - slideX) / (CW - 24), 0f, 1f);
+        if (sliding.name.equals("KillAura")) { if (slider == 0) dev.velix.module.combat.KillAura.setRange(2.0 + sliding.values[slider] * 4.0); else dev.velix.module.combat.KillAura.setAttackDelayMs(Math.round(100 + sliding.values[slider] * 900)); }
     }
 
     @Override
